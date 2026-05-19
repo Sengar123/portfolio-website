@@ -1,0 +1,1277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Divya Sengar - Software Engineer</title>
+    <style>
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    font-family: 'Montserrat', sans-serif;
+    line-height: 1.6;
+    color: #333;
+    background: linear-gradient(-45deg, #667eea, #b49acf, #777a89, #676270);
+    background-size: 400% 400%;
+    animation: gradientShift 15s ease infinite;
+    min-height: 100vh;
+    position: relative;
+    overflow-x: hidden;
+  }
+
+  /* Floating particles background */
+  .particles {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 1;
+  }
+
+  .particle {
+    position: absolute;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 50%;
+    animation: float 20s infinite linear;
+  }
+
+  @keyframes float {
+    0% {
+      transform: translateY(100vh) rotate(0deg);
+      opacity: 0;
+    }
+    10% {
+      opacity: 1;
+    }
+    90% {
+      opacity: 1;
+    }
+    100% {
+      transform: translateY(-100vh) rotate(360deg);
+      opacity: 0;
+    }
+  }
+
+  @keyframes gradientShift {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+  }
+
+  .container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px;
+    position: relative;
+    z-index: 2;
+  }
+
+  header {
+    background: rgba(255, 255, 255, 0.15);
+    backdrop-filter: blur(20px);
+    border-radius: 30px;
+    padding: 50px;
+    margin-bottom: 30px;
+    text-align: center;
+    box-shadow: 0 25px 50px rgba(0, 0, 0, 0.2);
+    position: relative;
+    overflow: hidden;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+  }
+
+  header::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: radial-gradient(circle, rgba(102, 126, 234, 0.2) 0%, transparent 70%);
+    animation: rotate 20s linear infinite;
+  }
+
+  /* Animated code lines in header */
+  .code-bg {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0.1;
+    font-family: 'Courier New', monospace;
+    font-size: 12px;
+    color: #667eea;
+    pointer-events: none;
+    overflow: hidden;
+  }
+
+  .code-line {
+    position: absolute;
+    white-space: nowrap;
+    animation: codeScroll 15s linear infinite;
+  }
+
+  @keyframes codeScroll {
+    0% { transform: translateX(100%); }
+    100% { transform: translateX(-100%); }
+  }
+
+  @keyframes rotate {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+  }
+
+  .profile-section {
+    position: relative;
+    z-index: 1;
+  }
+
+ .profile-img {
+  width: 180px;
+  height: 180px;
+  border-radius: 50%;
+  margin: 0 auto 30px;
+  border: 6px solid rgba(102, 126, 234, 0.5);
+  box-shadow: 0 15px 40px rgba(0, 0, 0, 0.3);
+  transition: all 0.4s ease;
+  position: relative;
+  object-fit: cover;
+  transform: scale(1.08);
+}
+
+
+  .profile-img:hover {
+    transform: scale(1.1) rotate(5deg);
+    box-shadow: 0 20px 60px rgba(102, 126, 234, 0.4);
+  }
+
+  .profile-img::before {
+    content: '';
+    position: absolute;
+    top: -10px;
+    left: -10px;
+    right: -10px;
+    bottom: -10px;
+    border-radius: 50%;
+    background: linear-gradient(45deg, #667eea, #764ba2, #667eea);
+    animation: profileGlow 3s ease-in-out infinite;
+    z-index: -1;
+  }
+
+  @keyframes profileGlow {
+    0%, 100% { opacity: 0.7; transform: scale(1); }
+    50% { opacity: 1; transform: scale(1.05); }
+  }
+
+  h1 {
+    font-size: 3em;
+    color: #2c3e50;
+    margin-bottom: 15px;
+    background: linear-gradient(45deg, #667eea, #764ba2, #667eea);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    background-size: 200% 200%;
+    animation: textGlow 3s ease-in-out infinite;
+    position: relative;
+  }
+
+  @keyframes textGlow {
+    0%, 100% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+  }
+
+  .title {
+    font-size: 1.4em;
+    color: #fff;
+    margin-bottom: 20px;
+    font-weight: 300;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+  }
+
+  .location {
+    color: #fff;
+    font-size: 1em;
+    margin-bottom: 30px;
+    text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.5);
+  }
+
+  .contact-info {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    flex-wrap: wrap;
+    margin-top: 30px;
+  }
+
+  .contact-item {
+    color: #fff;
+    text-decoration: none;
+    font-weight: 500;
+    transition: all 0.3s ease;
+    padding: 12px 20px;
+    border-radius: 30px;
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .contact-item::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.4), transparent);
+    transition: left 0.5s ease;
+  }
+
+  .contact-item:hover::before {
+    left: 100%;
+  }
+
+  .contact-item:hover {
+    background: rgba(102, 126, 234, 0.8);
+    transform: translateY(-3px);
+    box-shadow: 0 10px 30px rgba(102, 126, 234, 0.3);
+  }
+
+  .section {
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(20px);
+    border-radius: 25px;
+    padding: 40px;
+    margin-bottom: 30px;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+    transition: all 0.4s ease;
+    opacity: 0;
+    transform: translateY(50px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .section::before {
+    content: '';
+    position: absolute;
+    top: -2px;
+    left: -2px;
+    right: -2px;
+    bottom: -2px;
+    background: linear-gradient(45deg, #667eea, #764ba2, #667eea);
+    border-radius: 25px;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    z-index: -1;
+  }
+
+  .section:hover::before {
+    opacity: 0.3;
+  }
+
+  .section.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .section:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 25px 50px rgba(0, 0, 0, 0.2);
+  }
+
+  .section h2 {
+    color: #fff;
+    margin-bottom: 25px;
+    font-size: 2.2em;
+    border-bottom: 3px solid #667eea;
+    padding-bottom: 15px;
+    position: relative;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+  }
+
+  .section h2::after {
+    content: '';
+    position: absolute;
+    bottom: -3px;
+    left: 0;
+    width: 0;
+    height: 3px;
+    background: linear-gradient(90deg, #667eea, #764ba2);
+    transition: width 0.3s ease;
+  }
+
+  .section:hover h2::after {
+    width: 100%;
+  }
+
+  .about-text {
+    font-size: 1.1em;
+    line-height: 1.8;
+    color: #fff;
+    text-align: justify;
+    text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.3);
+  }
+
+  .experience-item {
+    border-left: 4px solid #667eea;
+    padding-left: 25px;
+    margin-bottom: 35px;
+    position: relative;
+    transition: all 0.3s ease;
+  }
+
+  .experience-item::before {
+    content: '';
+    position: absolute;
+    left: -10px;
+    top: 0;
+    width: 16px;
+    height: 16px;
+    background: #667eea;
+    border-radius: 50%;
+    box-shadow: 0 0 15px rgba(102, 126, 234, 0.5);
+    animation: pulse 2s infinite;
+  }
+
+  @keyframes pulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.2); }
+  }
+
+  .experience-item:hover {
+    transform: translateX(10px);
+    border-left-color: #764ba2;
+  }
+
+  .job-title {
+    font-size: 1.4em;
+    font-weight: bold;
+    color: #fff;
+    margin-bottom: 8px;
+    text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.5);
+  }
+
+  .company {
+    color: #10746c;
+    font-weight: 500;
+    margin-bottom: 8px;
+    font-size: 1.1em;
+  }
+
+  .duration {
+    color: #051a48;
+    font-size: 0.95em;
+    margin-bottom: 15px;
+  }
+
+  .job-description {
+    color: #fff;
+    line-height: 1.6;
+    text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.3);
+  }
+
+  .job-description ul {
+    margin-left: 20px;
+  }
+
+  .job-description li {
+    margin-bottom: 8px;
+    position: relative;
+  }
+
+  .job-description li::before {
+    content: '▶';
+    color: #667eea;
+    font-size: 0.8em;
+    position: absolute;
+    left: -15px;
+  }
+
+  .project-item {
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(10px);
+    border-radius: 20px;
+    padding: 25px;
+    margin-bottom: 25px;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .project-item::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(102, 126, 234, 0.1), transparent);
+    transition: left 0.5s ease;
+  }
+
+  .project-item:hover::before {
+    left: 100%;
+  }
+
+  .project-item:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 35px rgba(102, 126, 234, 0.2);
+    border-color: #667eea;
+  }
+
+  .project-title {
+    font-size: 1.3em;
+    font-weight: bold;
+    color: #fff;
+    margin-bottom: 12px;
+    text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.5);
+  }
+
+  .project-duration {
+    color: #680f72;
+    font-size: 0.95em;
+    margin-bottom: 15px;
+  }
+
+  .project-description {
+    color: #fff;
+    line-height: 1.6;
+    text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.3);
+  }
+
+  .skills-container {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+  }
+
+  .skill-tag {
+    background: linear-gradient(45deg, #667eea, #764ba2);
+    color: white;
+    padding: 12px 20px;
+    border-radius: 30px;
+    font-size: 0.95em;
+    font-weight: 500;
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+    cursor: pointer;
+  }
+
+  .skill-tag::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 0;
+    height: 0;
+    background: rgba(255, 255, 255, 0.3);
+    border-radius: 50%;
+    transform: translate(-50%, -50%);
+    transition: all 0.3s ease;
+  }
+
+  .skill-tag:hover::before {
+    width: 200px;
+    height: 200px;
+  }
+
+  .skill-tag:hover {
+    transform: translateY(-3px) scale(1.05);
+    box-shadow: 0 10px 25px rgba(102, 126, 234, 0.4);
+  }
+
+  .education-item {
+    border-left: 4px solid #667eea;
+    padding-left: 25px;
+    margin-bottom: 25px;
+    position: relative;
+    transition: all 0.3s ease;
+  }
+
+  .education-item::before {
+    content: '';
+    position: absolute;
+    left: -10px;
+    top: 0;
+    width: 16px;
+    height: 16px;
+    background: #667eea;
+    border-radius: 50%;
+    box-shadow: 0 0 15px rgba(102, 126, 234, 0.5);
+  }
+
+  .education-item:hover {
+    transform: translateX(10px);
+    border-left-color: #764ba2;
+  }
+
+  .degree {
+    font-weight: bold;
+    color: #fff;
+    margin-bottom: 8px;
+    font-size: 1.1em;
+    text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.5);
+  }
+
+  .institution {
+    color: #0b143c;
+    margin-bottom: 8px;
+    font-size: 1em;
+  }
+
+  .year {
+    color: #261c1c;
+    font-size: 0.9em;
+    margin-bottom: 5px;
+  }
+
+  .score {
+    color: #5a450a;
+    font-weight: 500;
+    font-size: 1em;
+  }
+
+  /* Scroll to top button */
+  .scroll-top {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    width: 50px;
+    height: 50px;
+    background: linear-gradient(45deg, #667eea, #764ba2);
+    color: white;
+    border: none;
+    border-radius: 50%;
+    cursor: pointer;
+    font-size: 20px;
+    display: none;
+    z-index: 1000;
+    transition: all 0.3s ease;
+    box-shadow: 0 5px 15px rgba(102, 126, 234, 0.3);
+  }
+  .highlights-container {
+  display: grid;
+  grid-template-columns: repeat(2, 320px);
+  justify-content: center;
+  gap: 20px;
+}
+
+
+
+  .scroll-top:hover {
+    transform: scale(1.1);
+    box-shadow: 0 10px 25px rgba(102, 126, 234, 0.4);
+  }
+
+  .scroll-top.visible {
+    display: block;
+    animation: bounceIn 0.5s ease;
+  }
+
+  @keyframes bounceIn {
+    0% { transform: scale(0); }
+    50% { transform: scale(1.2); }
+    100% { transform: scale(1); }
+  }
+
+  /* Loading animation */
+  .loading {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(-45deg, #667eea, #764ba2, #a2a6bb, #1f1c24);
+    background-size: 400% 400%;
+    animation: gradientShift 2s ease infinite;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 9999;
+    transition: opacity 0.5s ease;
+  }
+
+  .loading-text {
+    color: white;
+    font-size: 2em;
+    font-weight: bold;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+    animation: loadingPulse 1.5s ease-in-out infinite;
+  }
+
+  @keyframes loadingPulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.7; transform: scale(1.1); }
+  }
+
+  @media (max-width: 768px) {
+    .container {
+      padding: 15px;
+    }
+
+    header {
+      padding: 30px 20px;
+    }
+
+    h1 {
+      font-size: 2.2em;
+    }
+
+    .profile-img {
+      width: 150px;
+      height: 150px;
+    }
+
+    .contact-info {
+      flex-direction: column;
+      gap: 15px;
+    }
+
+    .section {
+      padding: 25px;
+    }
+
+    .section h2 {
+      font-size: 1.8em;
+    }
+
+    .scroll-top {
+      bottom: 20px;
+      right: 20px;
+    }
+  }
+</style>
+</head>
+<body>
+    <!-- Loading Screen -->
+    <div class="loading" id="loading">
+        <div class="loading-text">Loading Portfolio...</div>
+    </div>
+
+    <!-- Floating Particles -->
+    <div class="particles" id="particles"></div>
+
+    <!-- Scroll to Top Button -->
+    <button class="scroll-top" id="scrollTop">↑</button>
+
+    <div class="container">
+        <header>
+            <div class="code-bg" id="codeBg"></div>
+            <div class="profile-section">
+                <img src="DivyaSengar.jpg.jpeg" alt="Divya Sengar" class="profile-img">
+                <h1>Divya Sengar</h1>
+                <p class="title"> Software Engineer | Backend & Microservices </p>
+                <p class="location">📍 Sector 44, Noida, GB Nagar 201301</p>
+                <div class="contact-info">
+                    <a href="tel:+919917845211" class="contact-item">📞 +91-9917845211</a>
+                    <a href="mailto:sengardivya70@gmail.com" class="contact-item">✉️ sengardivya70@gmail.com</a>
+                    <a href="https://www.linkedin.com/in/divya-sengar-0868bb212" target="_blank" rel="noopener noreferrer" class="contact-item">💼 LinkedIn</a>
+                    <a href="https://github.com/Sengar123" target="_blank" rel="noopener noreferrer" class="contact-item">🐱 GitHub</a>
+                    <a href="Divya_Sengar_Resume.pdf" target="_blank" rel="noopener noreferrer" class="contact-item">📄 Resume</a>
+                </div>
+            </div>
+        </header>
+
+        <section class="section">
+            <h2>About Me</h2>
+            <p class="about-text">
+                Software Engineer with experience building scalable backend systems and microservices using Java, Spring Boot, REST
+                APIs, and distributed event-driven architectures. Skilled in Kubernetes-based deployments, asynchronous processing, API
+                performance optimization, and production reliability improvements across cloud-enabled applications. Strong foundation
+                in system design, distributed systems, and full-stack engineering.
+                Core Competencies: Backend Development, Distributed Systems, Microservices Architecture, REST API Design, Scalable
+                Systems, Asynchronous Processing, Cloud Deployment, Production Reliability, API Performance Optimization.
+                </p>
+        </section>
+
+        <section class="section">
+            <h2>Work Experience</h2>
+            
+            <div class="experience-item">
+                <div class="job-title">Assistant System Engineer</div>
+                <div class="company">Tata Consultancy Service</div>
+                <div class="duration">December 2024 - Present</div>
+                <div class="job-description">
+                    <ul>
+                      <li>Engineered scalable Spring Boot microservices for a pharmacy management platform, improving service modularity, API
+                        reliability, and maintainability while supporting distributed system workflows across multiple business modules.</li>
+                      
+                      <li>Designed asynchronous event-driven communication using Azure Event Hubs to reduce service dependencies, improve
+                        fault isolation, and enable resilient real-time data processing pipelines.</li>
+                      
+                      <li>Collaborated across frontend and backend layers using Angular and JSP to streamline workflow automation, reduce
+                        manual operational effort, and improve end-user responsiveness.</li>
+                      
+                      <li>Managed Kubernetes-based deployments for production microservices, improving deployment reliability, scalability,
+                        service recovery, and maintaining 99.9% application uptime.</li>
+                      
+                      <li>Optimized backend request processing and database interactions to improve API performance, reduce response latency,
+                        and support scalable concurrent operations.</li>
+                      
+                      <li>Analyzed service performance bottlenecks and optimized API/data workflows to improve response consistency,
+                        operational reliability, and production efficiency.</li>
+                      
+                      <li>Supported deployment and operational stability of containerized services through Kubernetes orchestration,
+                        performance monitoring, and production reliability improvements.</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="experience-item">
+                <div class="job-title">Initial Learning Program - Trainee </div>
+                <div class="company">Tata Consultancy Service</div>
+                <div class="duration">September 2024 - December 2024</div>
+                <div class="job-description">
+                    <ul>
+                        <li>Expanded multiple mini-projects using Java, JDBC, SQL, Spring Boot, JSP, Servlets,
+                        HTML/CSS/JS, and Angular, demonstrating full-stack proficiency.</li>
+                        <li>
+                        Built REST APIs and database modules that achieved ~20% improvement in query
+                        handling efficiency during assessments.</li>
+                        
+                    </ul>
+                </div>
+            </div>
+
+            <div class="experience-item">
+                <div class="job-title">Career Compass Program - Trainee </div>
+                <div class="company">Persistent Systems</div>
+                <div class="duration">January 2024 - September 2024</div>
+                <div class="job-description">
+                    <ul>
+                        <li>Completed hands-on training in Java, Agile, Spring Boot, and HTML/CSS/JS,
+                        collaborating in team-based projects.</li>
+                        <li>Applied real-world design patterns and clean coding principles, reducing
+                        debugging time by 30% and improving code quality through structured code
+                        reviews and unit testing.</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="experience-item">
+                <div class="job-title">iWE League Scholars Program</div>
+                <div class="company">Goldman Sachs</div>
+                <div class="duration">July 2023 - December 2023</div>
+                <div class="job-description">
+                    <ul>
+                        <li>Strengthened Data Structures & Algorithms proficiency through advanced
+                        mentorship, solving 450+ problems across arrays, trees, graphs, and dynamic
+                        programming. </li>
+                        <li>Improved professional communication and email-writing quality, contributing to
+                        better corporate readiness. </li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <section class="section">
+          <h2>Featured Projects</h2>
+        
+          <div class="experience-item">
+          <div class="job-title">Hospital Management System</div>
+          <div class="project-duration"> • Spring Boot • Microservices • Angular • H2 Database</div>
+
+        
+            <div class="job-description">
+              <ul>
+                <li>Architected a scalable microservices-based healthcare platform with API Gateway integration, enabling service
+                  isolation, centralized routing, and improved distributed system maintainability.</li>
+                
+                <li>Engineered RESTful backend services using Spring Boot to support modular patient and appointment management
+                  workflows with optimized request handling.</li>
+                
+                <li>Improved backend request processing and database interactions to reduce response latency and enhance API performance
+                  under concurrent operations.</li>
+                
+                <li>Developed Angular-based frontend modules integrated with backend APIs to streamline patient workflow efficiency and
+                  improve usability.</li>
+              </ul>
+            </div>
+          </div>
+        
+
+
+        <div class="experience-item">
+          <div class="job-title">ComuniWeave | MERN Stack</div>
+        
+          <div class="job-description">
+            <ul>
+              <li>Developed a full-stack social networking platform using the MERN stack (MongoDB, Express.js, React.js,
+                Node.js).</li>
+              <li>Implemented secure JWT-based authentication and authorization to manage user login, registration, and
+                protected routes.</li>
+              <li>Built complete CRUD functionality for posts, allowing users to create, edit, update, and delete posts.</li>
+              <li>Developed a nested comment system enabling users to reply to comments and maintain structured discussions.
+              </li>
+              <li>Implemented real-time private messaging using WebSockets for instant communication between users.</li>
+              <li>Managed secure user sessions and token validation to ensure data protection and safe interactions.</li>
+              <li>Designed responsive UI components in React for feed display, messaging interface, and user profiles.</li>
+              <li>Optimized MongoDB queries and added indexing, improving data retrieval performance by approximately 25% on
+                high-traffic pages.</li>
+              <li>Implemented error handling, API validation, and efficient backend routing to enhance application reliability.
+              </li>
+            </ul>
+          </div>
+        </div>
+        </section>
+
+      <section class="section">
+        <h2>Skills</h2>
+        <div class="skills-container">
+          <span class="skill-tag">Java</span>
+          <span class="skill-tag">Python</span>
+          <span class="skill-tag">JavaScript</span>
+      
+          <span class="skill-tag">Spring Boot</span>
+
+          
+      
+          <span class="skill-tag">MySQL</span>
+          <span class="skill-tag">Redis</span>
+          <span class="skill-tag">Azure Cosmos DB</span>
+      
+          <span class="skill-tag">Kubernetes</span>
+          <span class="skill-tag">Azure Event Hubs</span>
+      
+          <span class="skill-tag">JUnit</span>
+          <span class="skill-tag">Mockito</span>
+      
+          <span class="skill-tag">Git</span>
+          <span class="skill-tag">Postman</span>
+          <span class="skill-tag">Eclipse</span>
+          <span class="skill-tag">VS Code</span>
+      
+          <span class="skill-tag">DSA</span>
+          <span class="skill-tag">OOPS</span>
+          <span class="skill-tag">Algorithms</span>
+          <span class="skill-tag">OS</span>
+          <span class="skill-tag">DBMS</span>
+          <span class="skill-tag">REST API Design</span>
+          <span class="skill-tag">Microservices</span>
+          <span class="skill-tag">MVC</span>
+          <span class="skill-tag">Testing</span>
+        </div>
+      </section>
+    <section class="section">
+      <h2>Key Achievements & Highlights</h2>
+      <div class="skills-container highlights-container">
+        <span class="skill-tag">🏆 Top 10 Rank Holder - AKTU University</span>
+        <span class="skill-tag">⭐ Branch Topper (3 Academic Years)</span>
+        <span class="skill-tag">💻 450+ DSA Problems Solved</span>
+        <span class="skill-tag">🚀 Built Scalable Microservices Applications</span>
+        <span class="skill-tag">⚡ Backend & System Design Focused Engineer</span>
+        <span class="skill-tag">📊 Performance Optimization & Clean Architecture</span>
+        <span class="skill-tag">🔐 Authentication, Security & API Development</span>
+        <span class="skill-tag">☁️ Cloud & Event-Driven Architecture Experience</span>
+      </div>
+    </section>
+
+
+<section class="section">
+  <h2>Achievements</h2>
+
+  <div class="education-item">
+    <div class="degree">Secured 9th Rank in AKTU University</div>
+    <div class="institution">Information Technology Branch</div>
+    <div class="year">University Ranking</div>
+    <div class="score">Top 10 Rank Holder</div>
+  </div>
+
+  <div class="education-item">
+    <div class="degree">Branch Topper (IT)</div>
+    <div class="institution">Academic Excellence</div>
+    <div class="year">2020–21, 2021–22, 2023–24</div>
+    <div class="score">Consistent Top Performance</div>
+  </div>
+
+
+  <div class="education-item">
+    <div class="degree">Solved 450+ Coding Problems</div>
+    <div class="institution">Multiple Coding Platforms</div>
+    <div class="year">Competitive Programming</div>
+    <div class="score">DSA Practice</div>
+  </div>
+
+  <div class="education-item">
+    <div class="degree">CBSE Meritorious Certificate</div>
+    <div class="institution">Social Science</div>
+    <div class="year">CBSE Board</div>
+    <div class="score">Academic Recognition</div>
+  </div>
+
+</section>
+
+
+        <section class="section">
+            <h2>Education</h2>
+            
+            <div class="education-item">
+                <div class="degree">Bachelor of Technology - Information Technology </div>
+                <div class="institution">ABES Engineering College, Ghaziabad </div>
+                <div class="year">2020 - 2024</div>
+                <div class="score">8.9 CGPA </div>
+            </div>
+
+            <div class="education-item">
+                <div class="degree">Class 12th</div>
+                <div class="institution">Guru Nanak Public School</div>
+                <div class="year">2020</div>
+                <div class="score">96%</div>
+            </div>
+
+            <div class="education-item">
+                <div class="degree">Class 10th</div>
+                <div class="institution">Guru Nanak Public School</div>
+                <div class="year">2018</div>
+                <div class="score">92%</div>
+            </div>
+        </section>
+
+        <section class="section">
+          <h2>Certifications</h2>
+        
+          <div class="education-item">
+            <div class="degree">CCNAv7: Introduction to Networks</div>
+            <div class="institution">Cisco NetAcad</div>
+            <div class="year">
+              <a href="https://drive.google.com/file/d/1E8rdWt7U51O_0A7aWN-7Nd4z3OLamTXd/view" target="_blank">View Certificate</a>
+            </div>
+          </div>
+        
+          <div class="education-item">
+            <div class="degree">PCAP: Programming Essentials in Python</div>
+            <div class="institution">Python Institute</div>
+            <div class="year">
+              <a href="https://drive.google.com/file/d/16gUxDSdcmx1RN2uJxt_ElmTIq-I6lh8J/view" target="_blank">View Certificate</a>
+            </div>
+          </div>
+        
+        </section>
+
+
+      <footer style="text-align:center; padding:25px; color:white;">
+        <p>Thanks for visiting my portfolio 🚀</p>
+        <p>© 2025 Divya Sengar | Software Engineer</p>
+      </footer>
+
+    </div>
+
+    <script>
+        // Loading screen
+        window.addEventListener('load', function() {
+            setTimeout(() => {
+                document.getElementById('loading').style.opacity = '0';
+                setTimeout(() => {
+                    document.getElementById('loading').style.display = 'none';
+                }, 500);
+            }, 1500);
+        });
+
+        // Create floating particles
+        function createParticles() {
+            const particlesContainer = document.getElementById('particles');
+            
+            for (let i = 0; i < 50; i++) {
+                const particle = document.createElement('div');
+                particle.classList.add('particle');
+                
+                const size = Math.random() * 5 + 2;
+                particle.style.width = size + 'px';
+                particle.style.height = size + 'px';
+                particle.style.left = Math.random() * 100 + '%';
+                particle.style.animationDelay = Math.random() * 20 + 's';
+                particle.style.animationDuration = (Math.random() * 10 + 10) + 's';
+                
+                particlesContainer.appendChild(particle);
+            }
+        }
+
+        // Create animated code lines in header
+        function createCodeLines() {
+            const codeBg = document.getElementById('codeBg');
+            const codeSnippets = [
+                'const developer = "Divya Sengar";',
+                'function buildAwesomeApps() {',
+                '  return "High Quality Solutions";',
+                '}',
+                'if (passion === true) {',
+                '  keepCoding();',
+                '}',
+                'SELECT * FROM experience WHERE skills = "Java";',
+                'npm install success --save',
+                'git commit -m "Another great project"',
+                'docker run -p 3000:3000 portfolio-app',
+                'class SoftwareEngineer extends Developer {',
+                '  constructor() { super("innovation"); }',
+                '}'
+            ];
+
+            codeSnippets.forEach((code, index) => {
+                const codeLine = document.createElement('div');
+                codeLine.classList.add('code-line');
+                codeLine.textContent = code;
+                codeLine.style.top = (index * 30 + 20) + 'px';
+                codeLine.style.animationDelay = (index * 2) + 's';
+                codeBg.appendChild(codeLine);
+            });
+        }
+
+        // Intersection Observer for sections
+        function observeSections() {
+            const sections = document.querySelectorAll('.section');
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                        
+                        // Add staggered animation for child elements
+                        const children = entry.target.querySelectorAll('.experience-item, .project-item, .education-item, .skill-tag');
+                        children.forEach((child, index) => {
+                            setTimeout(() => {
+                                child.style.animation = `slideInUp 0.6s ease forwards`;
+                            }, index * 100);
+                        });
+                        
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, {
+                threshold: 0.1,
+                rootMargin: '0px 0px -50px 0px'
+            });
+
+            sections.forEach(section => {
+                observer.observe(section);
+            });
+        }
+
+        // Scroll to top functionality
+        function initScrollToTop() {
+            const scrollTopBtn = document.getElementById('scrollTop');
+            
+            window.addEventListener('scroll', () => {
+                if (window.pageYOffset > 300) {
+                    scrollTopBtn.classList.add('visible');
+                } else {
+                    scrollTopBtn.classList.remove('visible');
+                }
+            });
+
+            scrollTopBtn.addEventListener('click', () => {
+                window.scrollTo({
+                    top: 0,
+                    behavior: 'smooth'
+                });
+            });
+        }
+
+        // Add typing effect to job titles
+        function addTypingEffect() {
+            const jobTitles = document.querySelectorAll('.job-title');
+            
+            jobTitles.forEach((title, index) => {
+                const text = title.textContent;
+                title.textContent = '';
+                
+                setTimeout(() => {
+                    let i = 0;
+                    const typeInterval = setInterval(() => {
+                        if (i < text.length) {
+                            title.textContent += text.charAt(i);
+                            i++;
+                        } else {
+                            clearInterval(typeInterval);
+                        }
+                    }, 50);
+                }, index * 200);
+            });
+        }
+
+        // Add interactive skill tags
+        function makeSkillsInteractive() {
+            const skillTags = document.querySelectorAll('.skill-tag');
+            
+            skillTags.forEach(tag => {
+                tag.addEventListener('click', function() {
+                    // Create ripple effect
+                    const ripple = document.createElement('span');
+                    ripple.style.position = 'absolute';
+                    ripple.style.borderRadius = '50%';
+                    ripple.style.background = 'rgba(255, 255, 255, 0.6)';
+                    ripple.style.transform = 'scale(0)';
+                    ripple.style.animation = 'ripple 0.6s linear';
+                    ripple.style.left = '50%';
+                    ripple.style.top = '50%';
+                    ripple.style.marginLeft = '-25px';
+                    ripple.style.marginTop = '-25px';
+                    ripple.style.width = '50px';
+                    ripple.style.height = '50px';
+                    
+                    this.appendChild(ripple);
+                    
+                    setTimeout(() => {
+                        ripple.remove();
+                    }, 600);
+                });
+            });
+        }
+
+        // Add mouse parallax effect
+        function addParallaxEffect() {
+            document.addEventListener('mousemove', (e) => {
+                const mouseX = e.clientX / window.innerWidth;
+                const mouseY = e.clientY / window.innerHeight;
+                
+                // Move particles based on mouse position
+                const particles = document.querySelectorAll('.particle');
+                particles.forEach((particle, index) => {
+                    const speed = (index % 3 + 1) * 0.5;
+                    const x = (mouseX - 0.5) * speed;
+                    const y = (mouseY - 0.5) * speed;
+                    particle.style.transform = `translate(${x}px, ${y}px)`;
+                });
+                
+                // Subtle parallax on sections
+                const sections = document.querySelectorAll('.section');
+                sections.forEach((section, index) => {
+                    const speed = (index % 2 + 1) * 0.1;
+                    const x = (mouseX - 0.5) * speed;
+                    const y = (mouseY - 0.5) * speed;
+                    section.style.transform = `translate(${x}px, ${y}px)`;
+                });
+            });
+        }
+
+        // Add CSS animations
+        const additionalStyles = `
+            @keyframes slideInUp {
+                from {
+                    opacity: 0;
+                    transform: translateY(30px);
+                }
+                to {
+                    opacity: 1;
+                    transform: translateY(0);
+                }
+            }
+            
+            @keyframes ripple {
+                to {
+                    transform: scale(4);
+                    opacity: 0;
+                }
+            }
+            
+            .contact-item {
+                position: relative;
+                overflow: hidden;
+            }
+            
+            .skill-tag {
+                position: relative;
+                overflow: hidden;
+            }
+            
+            /* Glowing text effect */
+            .glow {
+                text-shadow: 0 0 10px rgba(102, 126, 234, 0.5);
+            }
+            
+            /* Smooth transitions for all interactive elements */
+            * {
+                transition: all 0.3s ease;
+            }
+            
+            /* Enhanced hover effects */
+            .section:hover .experience-item::before,
+            .section:hover .education-item::before {
+                animation: pulse 1s infinite;
+            }
+            
+            /* Custom scrollbar */
+            ::-webkit-scrollbar {
+                width: 8px;
+            }
+            
+            ::-webkit-scrollbar-track {
+                background: rgba(255, 255, 255, 0.1);
+                border-radius: 4px;
+            }
+            
+            ::-webkit-scrollbar-thumb {
+                background: linear-gradient(45deg, #667eea, #764ba2);
+                border-radius: 4px;
+            }
+            
+            ::-webkit-scrollbar-thumb:hover {
+                background: linear-gradient(45deg, #764ba2, #667eea);
+            }
+        `;
+        
+        // Add additional styles to the document
+        const styleSheet = document.createElement('style');
+        styleSheet.textContent = additionalStyles;
+        document.head.appendChild(styleSheet);
+
+        // Initialize all features
+        document.addEventListener('DOMContentLoaded', function() {
+            createParticles();
+            createCodeLines();
+            observeSections();
+            initScrollToTop();
+            makeSkillsInteractive();
+            addParallaxEffect();
+            
+            // Add typing effect after a delay
+            setTimeout(addTypingEffect, 2000);
+            
+            // Add glow effect to headings periodically
+            setInterval(() => {
+                const headings = document.querySelectorAll('h1, h2');
+                headings.forEach(heading => {
+                    heading.classList.add('glow');
+                    setTimeout(() => {
+                        heading.classList.remove('glow');
+                    }, 1000);
+                });
+            }, 10000);
+        });
+
+        // Performance optimization: Throttle scroll events
+        function throttle(func, limit) {
+            let inThrottle;
+            return function() {
+                const args = arguments;
+                const context = this;
+                if (!inThrottle) {
+                    func.apply(context, args);
+                    inThrottle = true;
+                    setTimeout(() => inThrottle = false, limit);
+                }
+            }
+        }
+
+        // Throttled scroll handler
+        const throttledScroll = throttle(function() {
+            // Any scroll-based animations can be added here
+        }, 100);
+
+        window.addEventListener('scroll', throttledScroll);
+    </script>
+</body>
+</html>
